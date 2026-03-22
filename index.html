@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mango Studios - Award-winning wedding photographers in Toronto capturing timeless love stories worldwide">
+    <title>Mango Studios | Toronto Wedding Photographers</title>
+    <style>
+        :root {
+            --primary: #000000;  /* Black */
+            --secondary: #ac724c; /* Gold */
+            --accent: #ffffff;   /* White accent */
+            --light: #f8f9fa;
+            --dark: #333333;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        header {
+            background: var(--primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+        .logo span {
+            color: var(--secondary);
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--secondary);
+        }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://mangostudios.com/wp-content/uploads/2025/12/mangostudios-0221.webp');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 6rem 0;
+            text-align: center;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--text-dark);
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 2rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        .btn:hover {
+            background: #b89a6a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(203,175,127,0.3);
+        }
+        section {
+            padding: 4rem 0;
+        }
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            color: var(--primary);
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        .about-img {
+            display: block;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .service-card {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--secondary);
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .contact-block {
+            background: var(--light);
+            padding: 3rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        .contact-info {
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+        }
+        .contact-info p {
+            margin-bottom: 0.8rem;
+        }
+        .map {
+            height: 400px;
+            margin: 2rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        footer {
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 3rem 0 1rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-section h3 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-section p {
+            margin-bottom: 0.8rem;
+            opacity: 0.8;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                margin-top: 1.5rem;
+                gap: 1rem;
+            }
+            .hero {
+                padding: 4rem 0;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">Mango <span>Studios</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Timeless Wedding Photography</h2>
+            <p>Capturing your love story with artistry and authenticity in Toronto and worldwide</p>
+            <a href="tel:+14168585858" class="btn">Book Your Consultation</a>
+        </div>
+    </section>
+
+    <section class="container">
+<h1>Why Professional Pro Headshots Are Essential for Your Career</h1>
+
+<p>In today’s competitive professional landscape, first impressions matter more than ever. Hiring a skilled photographer for <a href="https://mangostudios.com/corporate-headshots-toronto/">pro headshots</a> can make a significant difference in how you are perceived by clients, employers, and colleagues. Mango Studios specializes in creating high-quality corporate and professional headshots that convey confidence, competence, and approachability. This article explores the importance of professional headshots, tips for preparing for a session, the benefits of working with a skilled photographer, and how Mango Studios ensures your headshots stand out in the corporate world.</p>
+        <img src="https://mangostudios.com/wp-content/uploads/2025/12/personalized-wedding-album.webp" alt="Wedding photography" class="about-img">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">
+            </div>
+<h2>The Importance of Professional Headshots</h2>
+
+<p>A professional headshot is more than just a photo—it is a visual representation of your personal brand. Whether you’re updating your LinkedIn profile, submitting your photo for corporate materials, or promoting your services online, a high-quality headshot communicates professionalism, reliability, and attention to detail. Poor-quality images can negatively impact your credibility and first impressions, while a polished professional headshot immediately establishes trust and confidence with viewers.</p>
+
+<p>In addition to conveying professionalism, pro headshots allow you to showcase your personality in a subtle yet effective way. Lighting, composition, and posture all contribute to an image that reflects both competence and approachability. A professional photographer like Mango Studios understands how to capture these nuances, creating headshots that make a lasting impression.</p>
+
+<h2>What to Expect During a Pro Headshot Session</h2>
+
+<p>A professional headshot session is carefully planned to ensure optimal results. Before the session, Mango Studios works with clients to understand their professional goals, industry standards, and personal style preferences. This ensures that the final images accurately reflect your brand and desired image. During the session, the photographer guides you through poses, expressions, and angles that flatter your features while conveying professionalism.</p>
+
+<p>Lighting is a crucial element in headshot photography. Mango Studios uses state-of-the-art lighting techniques to create even, flattering illumination that highlights your best features. Attention to detail, including background selection and wardrobe guidance, ensures that every headshot is polished, clean, and visually appealing. The result is a set of images that you can confidently use across professional platforms.</p>
+
+<h2>Benefits of High-Quality Pro Headshots</h2>
+
+<p>Investing in professional pro headshots provides numerous benefits:</p>
+
+<ul>
+<li><strong>Enhanced Professional Image:</strong> A well-crafted headshot conveys confidence, competence, and credibility.</li>
+<li><strong>Consistency Across Platforms:</strong> Using professional images across LinkedIn, company websites, social media, and marketing materials ensures a cohesive personal brand.</li>
+<li><strong>Improved Networking Opportunities:</strong> High-quality images increase engagement on professional platforms and make a positive impression on potential clients, employers, and partners.</li>
+<li><strong>Marketing and Branding:</strong> Pro headshots can be used in presentations, press releases, speaking engagements, and other promotional materials, reinforcing your professional identity.</li>
+<li><strong>Personal Confidence:</strong> Knowing you have a polished, professional image enhances your confidence during meetings, interviews, and networking events.</li>
+</ul>
+
+<h2>Preparation Tips for Your Pro Headshot Session</h2>
+
+<p>Proper preparation ensures your headshots look polished and professional. Here are some tips to maximize the impact of your session:</p>
+
+<ul>
+<li><strong>Wardrobe Selection:</strong> Choose clothing that aligns with your industry standards and personal brand. Solid colors often work best, and avoid distracting patterns or logos.</li>
+<li><strong>Grooming:</strong> Hair, makeup, and facial hair should be neat and well-maintained. Professional grooming ensures a clean and polished appearance.</li>
+<li><strong>Rest and Hydration:</strong> Ensure you are well-rested and hydrated prior to the session to avoid signs of fatigue and enhance your natural glow.</li>
+<li><strong>Relaxation:</strong> Take deep breaths and practice a natural, confident smile. Relaxed poses create approachable and authentic images.</li>
+<li><strong>Communication with Your Photographer:</strong> Discuss your goals, preferred style, and any specific requirements beforehand. Clear communication ensures the final images meet your expectations.</li>
+</ul>
+
+<h2>Photography Styles for Professional Headshots</h2>
+
+<p>Professional headshots can vary based on the industry, platform, and personal brand. Some popular styles include:</p>
+
+<ul>
+<li><strong>Traditional Corporate:</strong> Clean, formal images with neutral backgrounds suitable for LinkedIn, company profiles, and executive portfolios.</li>
+<li><strong>Modern Business Casual:</strong> Approachable, relaxed images with natural lighting, suitable for tech, creative, and client-facing industries.</li>
+<li><strong>Creative or Personal Branding:</strong> Artistic compositions that reflect individual style and personality, ideal for entrepreneurs, creatives, and influencers.</li>
+<li><strong>Environmental Headshots:</strong> Photos taken in a professional setting or office environment, providing context and enhancing the storytelling of your brand.</li>
+</ul>
+
+<p>Mango Studios offers versatility in headshot styles, ensuring that every client receives images that align with their professional goals and personal brand.</p>
+
+<h2>Post-Production and Editing</h2>
+
+<p>Post-production is a critical component of professional headshot photography. Skilled photographers edit images to enhance lighting, remove distractions, and ensure consistent tone across all photos. Mango Studios uses professional editing techniques to produce polished, cohesive headshots that maintain authenticity while presenting the best possible version of the client. The final images are ready for immediate use on professional profiles, websites, and marketing materials.</p>
+
+<h2>Why Choose Mango Studios for Your Pro Headshots</h2>
+
+<p>Mango Studios is a trusted provider of professional pro headshots in Toronto. Their team combines technical expertise, creative vision, and personalized service to create images that elevate your professional presence. From initial consultation to the final edited images, Mango Studios prioritizes client satisfaction, attention to detail, and high-quality results. Whether you’re seeking corporate, executive, or personal branding headshots, their professional approach ensures every image makes a lasting impact.</p>
+
+<h2>Conclusion</h2>
+
+<p>Professional pro headshots are a powerful tool for personal branding, career advancement, and business marketing. Investing in a skilled photographer ensures that your image is polished, consistent, and aligned with your professional goals. Mango Studios provides expert guidance, professional lighting, creative direction, and post-production editing to deliver headshots that truly represent your brand. By choosing a professional studio for your pro headshots, you ensure that your first impression is always your best, helping you stand out in a competitive professional world.</p>
+    </section>
+
+    <section id="services" class="container">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-ring"></i>
+                <h3>Toronto Wedding Photographer</h3>
+                <p>Beautifully capturing weddings across the Greater Toronto Area.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-camera"></i>
+                <h3>Wedding Photographer</h3>
+                <p>Full-service wedding photography for your special day.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3>Toronto Photographer</h3>
+                <p>Professional photography services for all occasions in Toronto.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-plane"></i>
+                <h3>Destination Weddings</h3>
+                <p>Global wedding photography coverage for your dream location.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-heart"></i>
+                <h3>Engagement Sessions</h3>
+                <p>Romantic pre-wedding photography to celebrate your love.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-book"></i>
+                <h3>Wedding Albums</h3>
+                <p>Heirloom-quality albums to preserve your memories.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Contact Us</h2>
+        <div class="contact-block">
+            <p style="text-align: center; max-width: 700px; margin: 0 auto 2rem; color: var(--text-dark);">Let's create beautiful memories together. Contact us to discuss your wedding photography needs.</p>
+            <div class="contact-info" style="text-align: center;">
+                <p><strong>Phone:</strong> +1 (416) 858-5858</p>
+                <p><strong>Email:</strong> info@mangostudios.com</p>
+                <p><strong>Address:</strong> 123 Photography Lane, Toronto, ON M5V 2H1, Canada</p>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="tel:+14168585858" class="btn">Call Now</a>
+            </div>
+        </div>
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d11545.99278343755!2d-79.3531563!3d43.6586076!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4cb6b9e7ceadd%3A0x577e449d1a50550e!2sMango%20Studios!5e0!3m2!1sen!2s!4v1735375332514!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Mango Studios</h3>
+                    <p>Nearly two decades of capturing timeless wedding memories in Toronto and worldwide destinations.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Our Services</h3>
+                    <p>Wedding Photography</p>
+                    <p>Engagement Sessions</p>
+                    <p>Destination Weddings</p>
+                    <p>Album Design</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Contact</h3>
+                    <p>+1 (416) 858-5858</p>
+                    <p>info@mangostudios.com</p>
+                    <p>123 Photography Lane</p>
+                    <p>Toronto, ON</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Mango Studios. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
